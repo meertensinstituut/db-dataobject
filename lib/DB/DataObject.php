@@ -1922,9 +1922,7 @@ class DB_DataObject extends DB_DataObject_Overload
                 $DB = $_DB_DATAOBJECT['CONNECTIONS'][$this->_database_dsn_md5];
        
                 $tables = $DB->getListOf('tables');
-                class_exists('DB_DataObject_Generator') ? '' : 
-                    require_once 'DB/DataObject/Generator.php';
-                    
+
                 foreach($tables as $table) {
                     $y = new DB_DataObject_Generator;
                     $y->fillTableSchema($x->_database,$table);
@@ -1973,10 +1971,7 @@ class DB_DataObject extends DB_DataObject_Overload
             if (!empty($_DB_DATAOBJECT['CONFIG']['debug'])) {
                 $this->debug("Loading Generator to fetch Schema",1);
             }
-            class_exists('DB_DataObject_Generator') ? '' : 
-                require_once 'DB/DataObject/Generator.php';
-                
-            
+
             $x = new DB_DataObject_Generator;
             $x->fillTableSchema($this->_database,$this->tableName());
             return true;
@@ -2038,9 +2033,7 @@ class DB_DataObject extends DB_DataObject_Overload
         }
         // - if not try building it..
         if (!empty($_DB_DATAOBJECT['CONFIG']['proxy'])) {
-            class_exists('DB_DataObject_Generator') ? '' : 
-                require_once 'DB/DataObject/Generator.php';
-                
+
             $x = new DB_DataObject_Generator;
             $x->fillTableSchema($this->_database,$this->tableName());
             // should this fail!!!???
@@ -2869,9 +2862,7 @@ class DB_DataObject extends DB_DataObject_Overload
         
             $proxyMethod = 'getProxy'.$_DB_DATAOBJECT['CONFIG']['proxy'];
             // if you have loaded (some other way) - dont try and load it again..
-            class_exists('DB_DataObject_Generator') ? '' : 
-                    require_once 'DB/DataObject/Generator.php';
-            
+
             $d = new DB_DataObject;
            
             $d->__table = $table;
@@ -3180,7 +3171,6 @@ class DB_DataObject extends DB_DataObject_Overload
      */
     function link($field, $set_args = array())
     {
-        require_once 'DB/DataObject/Links.php';
         $l = new DB_DataObject_Links($this);
         return  $l->link($field,$set_args) ;
         
@@ -3205,7 +3195,6 @@ class DB_DataObject extends DB_DataObject_Overload
      */
     function getLinks($format = '_%s')
     {
-        require_once 'DB/DataObject/Links.php';
          $l = new DB_DataObject_Links($this);
         return $l->applyLinks($format);
            
@@ -3216,7 +3205,6 @@ class DB_DataObject extends DB_DataObject_Overload
      */
     function getLink($row, $table = null, $link = false)
     {
-        require_once 'DB/DataObject/Links.php';
         $l = new DB_DataObject_Links($this);
         return $l->getLink($row, $table === null ? false: $table, $link);
          
@@ -3252,7 +3240,6 @@ class DB_DataObject extends DB_DataObject_Overload
      */
     function getLinkArray($row, $table = null)
     {
-        require_once 'DB/DataObject/Links.php';
         $l = new DB_DataObject_Links($this);
         return $l->getLinkArray($row, $table === null ? false: $table);
      
@@ -3990,7 +3977,6 @@ class DB_DataObject extends DB_DataObject_Overload
             $method = $value;
             $value = func_get_arg(1);
         }
-        require_once 'DB/DataObject/Cast.php';
         return call_user_func(array('DB_DataObject_Cast', $method), $value);
         
     }
@@ -4674,7 +4660,6 @@ class DB_DataObject extends DB_DataObject_Overload
         if (PEAR::isError($message)) {
             $error = $message;
         } else {
-            require_once 'DB/DataObject/Error.php';
             $dor = new PEAR();
             $error = $dor->raiseError($message, $type, $behaviour,
                             $opts=null, $userinfo=null, 'DB_DataObject_Error'
