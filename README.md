@@ -1,1 +1,1 @@
-PEAR DataObject adapted for PHP 8 and composer
+PEAR DB_DataObject adapted for PHP 8 and composer
