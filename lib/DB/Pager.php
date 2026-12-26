@@ -22,8 +22,6 @@
 //
 // $Id: Pager.php,v 1.3 2002/05/12 13:59:40 cox Exp $
 
-require_once 'DB.php';
-
 /**
 * This class handles all the stuff needed for displaying paginated results
 * from a database query of Pear DB, in a very easy way.

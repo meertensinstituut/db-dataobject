@@ -24,9 +24,6 @@
 
 define('DB_DATAOBJECT_NO_OVERLOAD',1);
 
-//require_once 'DB/DataObject/Generator.php';
-require_once 'DB/DataObject/Generator.php';
-
 if (php_sapi_name() != 'cli') {
     PEAR::raiseError("\nERROR: You must turn use the cli sapi to run this", null, PEAR_ERROR_DIE);
 }

@@ -114,7 +114,6 @@ class DB_DataObject_Generator extends DB_DataObject
 
         if (isset($options['database'])) {
             if ($db_driver == 'DB') {
-                require_once 'DB.php';
                 $dsn = DB::parseDSN($options['database']);
             }
 
@@ -135,7 +134,6 @@ class DB_DataObject_Generator extends DB_DataObject
 
             $t->_database = $databasename;
             if ($db_driver == 'DB') {
-                require_once 'DB.php';
                 $dsn = DB::parseDSN($database);
             }
             if (($dsn['phptype'] == 'sqlite') && is_file($databasename)) {
@@ -337,7 +335,6 @@ class DB_DataObject_Generator extends DB_DataObject
         }
 
         if (!file_exists(dirname($file))) {
-            require_once 'System.php';
             System::mkdir(array('-p', '-m', 0755, dirname($file)));
         }
         $this->debug("Writing ini as {$file}\n");
@@ -818,7 +815,6 @@ class DB_DataObject_Generator extends DB_DataObject
             $base = dirname($base);
         }
         if (!file_exists($base)) {
-            require_once 'System.php';
             System::mkdir(array('-p', $base));
         }
         if (strpos($options['class_location'], '%s') !== false) {
