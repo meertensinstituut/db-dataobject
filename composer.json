@@ -1,0 +1,12 @@
+{
+  "name": "meertensinstituut/db-dataobject",
+  "description": "PHP 8-compatible version of PEAR DB_DataObject package",
+  "license": "PHP-3.01",
+  "autoload": {
+    "classmap": ["lib/DB", "lib/DB/DataObject"]
+  },
+  "require": {
+    "php": ">=5.6",
+    "pear/db": "^1.12"
+  }
+}
