@@ -4491,11 +4491,11 @@ class DB_DataObject extends DB_DataObject_Overload
     * @param   string       column of database
     * @param   format       foramt
     *
-    * @return   true     Description
+    * @return   string     Description
     * @access   public 
     * @see      DB_DataObject::_call(),strftime(),Date::format()
     */
-    function toValue($col,$format = null): string|bool
+    function toValue($col,$format = null)
     {
         if (is_null($format)) {
             return $this->$col;

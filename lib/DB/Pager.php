@@ -92,7 +92,7 @@ class DB_Pager extends PEAR
     * @return array associative array with data or DB_error on error
     *
     */
-    static function getData($from, $limit, $numrows, $maxpages = false): ?array
+    static function getData($from, $limit, $numrows, $maxpages = false)
     {
         if (empty($numrows) || ($numrows < 0)) {
             // patch JP 4 mei 2006 ter voorkoming van foutmelding:
